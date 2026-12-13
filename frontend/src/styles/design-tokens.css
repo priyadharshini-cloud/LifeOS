@@ -1,0 +1,107 @@
+/* ==========================================================================
+   LifeOS Design System Tokens (CSS3)
+   Warm surfaces + Dusk Plum and Golden Apricot brand palette
+   ========================================================================== */
+:root {
+  /* Surfaces */
+  --bg-page: #f8f4f7;
+  --bg-surface: #fffdfa;
+  --bg-subtle: #f1eaf4;
+  --bg-diary: #fbf7f9;
+
+  /* Borders */
+  --border-light: #e8e0e7;
+  --border-medium: #dcd2e2;
+
+  /* Text */
+  --text-primary: #2d2835;
+  --text-secondary: #6b6870;
+  --text-muted: #79757b;
+
+  /* Brand */
+  --brand-primary: #3b304c;
+  --brand-hover: #2f253e;
+  --brand-strong: #59456c;
+  --brand-soft: #e9e0f0;
+  --brand-border: #d8cde0;
+  --accent-primary: #e3a06b;
+  --accent-hover: #d68d57;
+  --accent-strong: #bb754b;
+  --accent-soft: #f8eadb;
+  --text-on-accent: #3b304c;
+
+  /* Signed-in navigation */
+  --sidebar-bg: #3b304c;
+  --sidebar-text: #fffdfa;
+  --sidebar-muted: #b5a5c3;
+  --sidebar-active: #59456c;
+  --sidebar-border: rgba(233, 224, 240, 0.16);
+
+  /* Semantic Status */
+  --success-bg: #f8eadb;
+  --success-text: #59456c;
+  --success-border: #e9c7aa;
+  --warning-bg: #fdf1df;
+  --warning-text: #94611d;
+  --danger-bg: #fceae8;
+  --danger-text: #b44337;
+  --info-bg: #e9e0f0;
+  --info-text: #59456c;
+
+  /* Typography */
+  --font-sans: "Plus Jakarta Sans", "Inter", "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+  --font-serif: "Newsreader", Georgia, "Times New Roman", serif;
+
+  /* Radii & Elevation */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-pill: 9999px;
+
+  --shadow-card: 0 1px 2px rgba(59, 48, 76, 0.025), 0 8px 26px rgba(59, 48, 76, 0.045);
+  --shadow-hover: 0 8px 18px rgba(59, 48, 76, 0.06), 0 18px 34px rgba(59, 48, 76, 0.10);
+}
+
+:root[data-theme="dark"] {
+  --bg-page: #131019;
+  --bg-surface: #1c1824;
+  --bg-subtle: #262030;
+  --bg-diary: #201b29;
+
+  --border-light: #2e273a;
+  --border-medium: #3d344d;
+
+  --text-primary: #f5f2f8;
+  --text-secondary: #c2b8cc;
+  --text-muted: #988ea4;
+
+  --brand-primary: #b89fd4;
+  --brand-hover: #cbb6e3;
+  --brand-strong: #d8c7eb;
+  --brand-soft: rgba(184, 159, 212, 0.16);
+  --brand-border: rgba(184, 159, 212, 0.3);
+  --accent-primary: #e3a06b;
+  --accent-hover: #ebb07f;
+  --accent-strong: #f0be93;
+  --accent-soft: rgba(227, 160, 107, 0.18);
+  --text-on-accent: #1d1626;
+
+  --sidebar-bg: #17131f;
+  --sidebar-text: #f5f2f8;
+  --sidebar-muted: #9d92aa;
+  --sidebar-active: #2a2238;
+  --sidebar-border: rgba(255, 255, 255, 0.08);
+
+  --success-bg: rgba(227, 160, 107, 0.16);
+  --success-text: #f0be93;
+  --success-border: rgba(227, 160, 107, 0.32);
+  --warning-bg: rgba(235, 176, 127, 0.14);
+  --warning-text: #f3c48d;
+  --danger-bg: rgba(220, 88, 76, 0.16);
+  --danger-text: #f5a39b;
+  --info-bg: rgba(184, 159, 212, 0.16);
+  --info-text: #d8c7eb;
+
+  --shadow-card: 0 2px 8px rgba(0, 0, 0, 0.28), 0 12px 28px rgba(0, 0, 0, 0.22);
+  --shadow-hover: 0 10px 24px rgba(0, 0, 0, 0.38), 0 20px 40px rgba(0, 0, 0, 0.28);
+}

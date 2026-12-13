@@ -1,0 +1,13 @@
+{
+  "name": "lifeos",
+  "private": true,
+  "workspaces": [
+    "frontend"
+  ],
+  "scripts": {
+    "dev": "powershell -NoProfile -ExecutionPolicy Bypass -File .\\run-local.ps1",
+    "dev:frontend": "npm run dev --workspace=lifeos-frontend",
+    "build": "npm run build --workspace=lifeos-frontend",
+    "preview": "npm run preview --workspace=lifeos-frontend"
+  }
+}
