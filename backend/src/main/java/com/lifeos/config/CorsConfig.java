@@ -27,6 +27,7 @@ public class CorsConfig {
                 .toList();
 
         config.setAllowedOriginPatterns(patterns);
+
         config.setAllowedMethods(
                 List.of("GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"));
 
