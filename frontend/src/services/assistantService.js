@@ -1,5 +1,6 @@
 import api from './api';
 
+
 export const ASSISTANT_STORAGE_KEY = 'lifeos_assistant_messages';
 
 export function loadAssistantMessages() {
@@ -14,9 +15,12 @@ export function loadAssistantMessages() {
 
 export function saveAssistantMessages(messages) {
   try {
-    sessionStorage.setItem(ASSISTANT_STORAGE_KEY, JSON.stringify(messages.slice(-20)));
+    sessionStorage.setItem(
+      ASSISTANT_STORAGE_KEY,
+      JSON.stringify(messages.slice(-20))
+    );
   } catch {
-    // Ignore storage quota errors
+    // Ignore storage errors
   }
 }
 
@@ -28,15 +32,20 @@ export function clearAssistantMessages() {
   }
 }
 
+// Call this whenever a user logs in or logs out.
+export function resetAssistantPrivacy() {
+  clearAssistantMessages();
+}
+
 export function getAssistantErrorMessage(error) {
   if (error.status === 401 || error.status === 403 || error.response?.status === 401 || error.response?.status === 403) {
     return 'Your sign-in may have expired. Please sign in again and retry your question.';
   }
   if (error.status === 503 || error.response?.status === 503) {
-    return error.message || error.response?.data?.message || 'The local AI model is unavailable. Start Ollama and try again.';
+    return error.message || error.response?.data?.message || 'The AI service is temporarily unavailable. Please try again.';
   }
   if (error.name === 'AbortError' || error.code === 'ECONNABORTED' || error.code === 'ETIMEDOUT') {
-    return 'The local model took too long to respond. It may still be loading; please try again.';
+   return 'The AI assistant is taking longer than expected. Please try again.';
   }
   if (!error.response && !error.status && error.message && error.message !== 'Failed to fetch') {
     return error.message;

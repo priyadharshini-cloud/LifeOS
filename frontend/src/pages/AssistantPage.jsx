@@ -140,7 +140,7 @@ export default function AssistantPage() {
           <div>
             <span className="page-eyebrow">YOUR PRIVATE SPACE</span>
             <h1>LifeOS Assistant</h1>
-            <p>Think through your day with help from a fast local model running on this computer.</p>
+            <p>Your personal AI assistant for planning, productivity and everyday decisions.</p>
           </div>
           {messages.length > 0 && (
             <button
@@ -218,7 +218,7 @@ export default function AssistantPage() {
             {loading && !streaming && (
               <div className="assistant-thinking" role="status">
                 <LoaderCircle className="motion-spin" size={16} />
-                Thinking locally…
+                Thinking...
               </div>
             )}
             <div ref={endOfMessagesRef} />
