@@ -1,9 +1,9 @@
 package com.lifeos.controller;
 
-import com.lifeos.dto.AssistantDtos.ChatRequest;
-import com.lifeos.dto.AssistantDtos.ChatResponse;
-import com.lifeos.service.AssistantService;
-import jakarta.validation.Valid;
+import java.io.IOException;
+import java.util.Map;
+import java.util.concurrent.CompletableFuture;
+
 import org.springframework.http.MediaType;
 import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -13,9 +13,11 @@ import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.server.ResponseStatusException;
 import org.springframework.web.servlet.mvc.method.annotation.SseEmitter;
 
-import java.io.IOException;
-import java.util.Map;
-import java.util.concurrent.CompletableFuture;
+import com.lifeos.dto.AssistantDtos.ChatRequest;
+import com.lifeos.dto.AssistantDtos.ChatResponse;
+import com.lifeos.service.AssistantService;
+
+import jakarta.validation.Valid;
 
 @RestController
 @RequestMapping("/api/assistant")
@@ -55,7 +57,7 @@ public class AssistantController {
             } catch (ResponseStatusException ex) {
                 sendStreamError(emitter, ex.getReason() != null ? ex.getReason() : "Assistant request failed.");
             } catch (Exception ex) {
-                sendStreamError(emitter, "The local AI model could not complete the response.");
+                sendStreamError(emitter, "The AI assistant could not complete your response. Please try again.");
             }
         });
         return emitter;
