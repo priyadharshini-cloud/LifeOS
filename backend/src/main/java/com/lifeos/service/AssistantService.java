@@ -11,6 +11,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.function.Consumer;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.ParameterizedTypeReference;
 import org.springframework.http.HttpHeaders;
@@ -31,6 +33,8 @@ import com.lifeos.entity.User;
 
 @Service
 public class AssistantService {
+
+    private static final Logger log = LoggerFactory.getLogger(AssistantService.class);
 
     private static final String SYSTEM_PROMPT = """
             You are LifeOS AI Buddy, a helpful personal productivity assistant.
@@ -64,11 +68,12 @@ public class AssistantService {
         this.jdbc = jdbc;
         this.authService = authService;
         this.objectMapper = objectMapper;
-        this.apiKey = apiKey;
-        this.model = model;
+        this.apiKey = apiKey == null ? "" : apiKey.trim();
+        this.model = model == null ? "gemini-2.5-flash" : model.trim();
+        String normalizedBaseUrl = baseUrl == null ? "" : baseUrl.trim().replaceAll("/+$", "");
 
         this.gemini = restClientBuilder
-                .baseUrl(baseUrl)
+                .baseUrl(normalizedBaseUrl)
                 .defaultHeader(HttpHeaders.CONTENT_TYPE, MediaType.APPLICATION_JSON_VALUE)
                 .build();
     }
@@ -136,9 +141,14 @@ public class AssistantService {
                     .exchange((req, res) -> {
 
                         if (res.getStatusCode().isError()) {
-                            throw new ResponseStatusException(
-                                    HttpStatus.SERVICE_UNAVAILABLE,
-                                    "The AI service could not complete your request.");
+                            String errorBody = "";
+                            try {
+                                errorBody = new String(res.getBody().readAllBytes(), StandardCharsets.UTF_8);
+                            } catch (IOException ignored) {
+                            }
+                            log.error("Gemini stream error: status={} model={} body={}",
+                                    res.getStatusCode().value(), model, errorBody);
+                            throw geminiStatusError(res.getStatusCode().value());
                         }
 
                         boolean receivedAny = false;
@@ -416,11 +426,25 @@ public class AssistantService {
 
     private ResponseStatusException geminiError(
             RestClientResponseException exception) {
+        log.error("Gemini API error: status={} model={} body={}",
+                exception.getStatusCode().value(), model, exception.getResponseBodyAsString());
+        return geminiStatusError(exception.getStatusCode().value(), exception);
+    }
 
-        return new ResponseStatusException(
-                HttpStatus.SERVICE_UNAVAILABLE,
-                "The AI service request failed. Please try again later.",
-                exception);
+    private ResponseStatusException geminiStatusError(int statusCode) {
+        return geminiStatusError(statusCode, null);
+    }
+
+    private ResponseStatusException geminiStatusError(int statusCode, Throwable cause) {
+        String reason = switch (statusCode) {
+            case 401, 403 -> "Gemini API key was rejected (HTTP " + statusCode + "). Check APP_AI_GEMINI_API_KEY.";
+            case 404 -> "Gemini model or URL was not found (HTTP 404). Check APP_AI_GEMINI_MODEL and APP_AI_GEMINI_BASE_URL.";
+            case 429 -> "Gemini API rate limit or quota exceeded (HTTP 429). Please wait a moment and try again.";
+            default -> "The AI service could not complete your request (HTTP " + statusCode + ").";
+        };
+        return cause == null
+                ? new ResponseStatusException(HttpStatus.SERVICE_UNAVAILABLE, reason)
+                : new ResponseStatusException(HttpStatus.SERVICE_UNAVAILABLE, reason, cause);
     }
 
     private static void putIfNotEmpty(
