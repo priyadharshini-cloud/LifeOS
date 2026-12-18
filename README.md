@@ -17,21 +17,7 @@ In everyday life, people scatter their personal data across separate tools—a t
 
 ---
 
-## System Architecture
 
-
-┌──────────────────────┐      HTTPS / JSON (JWT)       ┌───────────────────────────────────┐
-│   React + Vite SPA   │ ────────────────────────────▶ │   Java Spring Boot REST API       │
-│  (Axios + Recharts)  │ ◀──────────────────────────── │   Spring Security (JWT + BCrypt)  │
-└──────────────────────┘                               └───────────┬───────────────┬───────┘
-                                                                   │               │
-                                                      JPA / JDBC   │               │ Local HTTP
-                                                                   ▼               ▼
-                                                       ┌──────────────────┐  ┌──────────────┐
-                                                       │    PostgreSQL    │  │    Ollama    │
-                                                       │   (lifeos_db)    │  │ (llama3.2:3b)│
-                                                       └──────────────────┘  └──────────────┘
-```
 
 ### Key Technical Highlights
 - **Authentication & Security:** Stateless JWT authentication (`jjwt`), BCrypt password hashing, and server-side Google Identity Services ID token verification. Every API query is strictly scoped to the authenticated user.
