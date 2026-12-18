@@ -17,7 +17,21 @@ In everyday life, people scatter their personal data across separate tools—a t
 
 ---
 
+## System Architecture
 
+```text
+┌──────────────────────┐      HTTPS / JSON (JWT)       ┌───────────────────────────────────┐
+│   React + Vite SPA   │ ────────────────────────────▶ │   Java Spring Boot REST API       │
+│  (Axios + Recharts)  │ ◀──────────────────────────── │   Spring Security (JWT + BCrypt)  │
+└──────────────────────┘                               └───────────┬───────────────┬───────┘
+                                                                   │               │
+                                                      JPA / JDBC   │               │ Local HTTP
+                                                                   ▼               ▼
+                                                       ┌──────────────────┐  ┌──────────────┐
+                                                       │    PostgreSQL    │  │    Ollama    │
+                                                       │   (lifeos_db)    │  │ (llama3.2:3b)│
+                                                       └──────────────────┘  └──────────────┘
+```
 
 ### Key Technical Highlights
 - **Authentication & Security:** Stateless JWT authentication (`jjwt`), BCrypt password hashing, and server-side Google Identity Services ID token verification. Every API query is strictly scoped to the authenticated user.
@@ -54,7 +68,7 @@ In everyday life, people scatter their personal data across separate tools—a t
 
 ## Project Structure
 
-
+```text
 LifeOS/
 ├── backend/                 # Java Spring Boot REST API & Dockerfile
 │   └── src/main/java/com/lifeos/
@@ -90,3 +104,8 @@ LifeOS/
 
 ---
 
+## Authors
+
+- **Priyadharshini M** – CSE  
+- **Priya Dharshini R** – Aeronautical Engineering  
+*Sathyabama Institute of Science and Technology*
