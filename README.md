@@ -16,7 +16,20 @@ In everyday life, people scatter their personal data across separate tools—a t
 - **Privacy-First AI Context:** The **Private AI Assistant** reads bounded, user-scoped context (tasks, routines, transactions, budgets, subscriptions, diary excerpts, and upcoming calendar items) and runs inference locally via **Ollama** without storing chat history on the server.
 
 ---
+## Screenshots
+<img width="1890" height="1017" alt="Screenshot 2026-12-23 110608" src="https://github.com/user-attachments/assets/e2fbdf17-fab0-4763-8a33-4745caea1584" />
+<img width="1876" height="1020" alt="Screenshot 2026-12-23 110729" src="https://github.com/user-attachments/assets/ebb3845c-0b54-4751-8644-b7099360f091" />
+<img width="1897" height="1030" alt="Screenshot 2026-12-23 111123" src="https://github.com/user-attachments/assets/7be70064-8817-4037-ae7e-d1805bf0c00a" />
+<img width="1885" height="1026" alt="Screenshot 2026-12-23 111249 - Copy (2)" src="https://github.com/user-attachments/assets/7fd49f32-99c2-442b-bb1f-dc0fde48078a" />
+<img width="1900" height="1026" alt="Screenshot 2026-12-23 112016" src="https://github.com/user-attachments/assets/40d0d480-12e0-4f5d-bddd-67bdb878b810" />
+<img width="1887" height="1017" alt="Screenshot 2026-12-23 112049" src="https://github.com/user-attachments/assets/4d5d7736-13ec-40e1-b3db-3c45cd388212" />
+<img width="1896" height="1027" alt="Screenshot 2026-12-23 112157" src="https://github.com/user-attachments/assets/fddb84b8-d0d3-4053-b5d5-95ebf2870099" />
+<img width="1877" height="1022" alt="Screenshot 2026-12-23 112119" src="https://github.com/user-attachments/assets/03c33fd4-45d0-4b28-9d00-bd8967fe774c" />
+<img width="1912" height="1018" alt="Screenshot 2026-12-23 112256" src="https://github.com/user-attachments/assets/34535bc4-ddc8-4e34-b2d4-c9f3739e5c2b" />
+<img width="1907" height="1022" alt="Screenshot 2026-12-23 112343" src="https://github.com/user-attachments/assets/2d9f9aa8-87b0-42d5-8f73-a8d46db8c9b6" />
 
+--- 
+ 
 ## System Architecture
 
 ```text
