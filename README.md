@@ -103,9 +103,3 @@ LifeOS/
 3. Open `http://localhost:5173` in your browser.
 
 ---
-
-## Authors
-
-- **Priyadharshini M** – CSE  
-- **Priya Dharshini R** – Aeronautical Engineering  
-*Sathyabama Institute of Science and Technology*
